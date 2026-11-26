@@ -18,7 +18,7 @@ export function NotifyForm() {
         </label>
         <input id="email" type="email" name="email" placeholder="you@company.com" autoComplete="email" />
         <button className="btn btn-primary" type="submit">
-          Notify me
+          Buy now
         </button>
       </form>
       <p className="notify-ok" id="notify-ok" aria-live="polite" />

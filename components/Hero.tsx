@@ -64,7 +64,7 @@ export default function Hero() {
         </p>
         <div className="hero-cta rv d4">
           <a className="btn btn-primary" href={KIRA_URL}>
-            Notify me
+            Buy now
           </a>
           <a className="btn btn-ghost" href={KIRA_URL}>
             Tech specs
