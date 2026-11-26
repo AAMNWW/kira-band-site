@@ -16,9 +16,8 @@ export default function Battery() {
         if (!es[0].isIntersecting) return;
         ro.disconnect();
         setInView(true);
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const t0 = performance.now(),
-          D = reduce ? 1 : 2400;
+          D = 2400;
         const step = (now: number) => {
           const k = Math.min(1, (now - t0) / D);
           setPct(Math.round((1 - Math.pow(1 - k, 3)) * 100));

@@ -479,11 +479,7 @@ p{margin:0}
 @media (max-width:1000px){.foot-grid{grid-template-columns:1fr 1fr 1fr}.foot-news{grid-column:1/-1}}
 @media (max-width:600px){.foot-grid{grid-template-columns:1fr 1fr}}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
-  .js .metric .sp{stroke-dashoffset:0}.js .metric .bars i{transform:none}.ring-stage .fill{stroke-dashoffset:0}
-}
+/* Motion runs for every visitor, including when the OS asks for reduced motion, so laptops and phones look the same. */
 
 /* ---------- Next.js port additions ---------- */
 /* Theme toggle icon follows the active theme in CSS, so the server-rendered HTML never flashes the wrong icon. */
@@ -497,14 +493,6 @@ p{margin:0}
 .js .hero .rv.d1{animation-delay:.08s}.js .hero .rv.d2{animation-delay:.16s}.js .hero .rv.d3{animation-delay:.24s}.js .hero .rv.d4{animation-delay:.32s}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* The record demo (waveform, typing caret, recording dot) keeps moving even with reduced motion,
-   matching the JS that keeps the waveform and transcript running. */
-@media (prefers-reduced-motion:reduce){
-  .transcript .cur::after{animation-duration:1s!important;animation-iteration-count:infinite!important}
-  .wave-top .tag i{animation-duration:1.6s!important;animation-iteration-count:infinite!important}
-}
-
 /* ---------- mobile menu ---------- */
 .menu-btn{display:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);place-items:center;color:var(--fg);transition:border-color .25s,background .25s}
 .menu-btn:hover{border-color:var(--fg-2)}

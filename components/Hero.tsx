@@ -29,7 +29,6 @@ export default function Hero() {
 
   /* hero parallax */
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const hv = lineupRef.current;
     if (!hv) return;
     let tk = false;

@@ -99,7 +99,7 @@ export default function PhoneScene() {
   /* the second to-do ticks itself shortly after the To-Do tab opens */
   useEffect(() => {
     setAutoDone(false);
-    if (tab !== "todo" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (tab !== "todo") return;
     const id = setTimeout(() => setAutoDone(true), 900);
     return () => clearTimeout(id);
   }, [tab]);
