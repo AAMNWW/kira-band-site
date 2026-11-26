@@ -1,7 +1,8 @@
 import Image from "next/image";
+import NavMenu from "./NavMenu";
 import ThemeToggle from "./ThemeToggle";
 
-const LINKS = [
+const LINKS: [string, string][] = [
   ["#record", "Record"],
   ["#intelligence", "Intelligence"],
   ["#health", "Health"],
@@ -29,9 +30,10 @@ export default function Nav() {
         </nav>
         <div className="nav-right">
           <ThemeToggle />
-          <a className="btn btn-primary btn-sm" href="#notify">
+          <a className="btn btn-primary btn-sm nav-cta" href="#notify">
             Notify me
           </a>
+          <NavMenu links={LINKS} />
         </div>
       </div>
     </header>
