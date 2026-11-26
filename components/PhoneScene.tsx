@@ -76,11 +76,24 @@ const MM_LINES = [
   "M96 106 C104 106 104 116 110 116",
 ];
 
-const CHIPS = ["Meeting", "Speech", "Oral presentation", "Key points", "Lecture", "Class notes"];
+const TEMPLATES: { name: string; desc: string }[] = [
+  { name: "Meeting", desc: "Summary, To-do list" },
+  { name: "Speech", desc: "Key points, Issues" },
+  { name: "Oral presentation", desc: "Viewpoints & conclusions" },
+  { name: "Key points", desc: "Points & overview" },
+  { name: "Lecture", desc: "Theme & highlights" },
+  { name: "Class notes", desc: "Knowledge & explanations" },
+];
 
 export default function PhoneScene() {
   const [tab, setTab] = useState<Tab>("template");
   const [autoDone, setAutoDone] = useState(false);
+  /* selected template, shared by the chips beside the phone and the cards on its screen */
+  const [template, setTemplate] = useState(TEMPLATES[0].name);
+  const pickTemplate = (name: string) => {
+    setTemplate(name);
+    setTab("template");
+  };
   const stepsRef = useRef<HTMLDivElement>(null);
 
   /* the second to-do ticks itself shortly after the To-Do tab opens */
@@ -152,31 +165,19 @@ export default function PhoneScene() {
             <div className="panels">
               <div className={panelCls("template")} id="pn-template" role="tabpanel" aria-labelledby="tab-template">
                 <h4>Select template</h4>
-                <div className="tpl">
-                  <div className="sel">
-                    <b>Meeting</b>
-                    <small>Summary, To-do list</small>
-                  </div>
-                  <div>
-                    <b>Speech</b>
-                    <small>Key points, Issues</small>
-                  </div>
-                  <div>
-                    <b>Oral presentation</b>
-                    <small>Viewpoints &amp; conclusions</small>
-                  </div>
-                  <div>
-                    <b>Key points</b>
-                    <small>Points &amp; overview</small>
-                  </div>
-                  <div>
-                    <b>Lecture</b>
-                    <small>Theme &amp; highlights</small>
-                  </div>
-                  <div>
-                    <b>Class notes</b>
-                    <small>Knowledge &amp; explanations</small>
-                  </div>
+                <div className="tpl" role="group" aria-label="Templates">
+                  {TEMPLATES.map((t) => (
+                    <button
+                      key={t.name}
+                      type="button"
+                      className={template === t.name ? "sel" : undefined}
+                      aria-pressed={template === t.name}
+                      onClick={() => pickTemplate(t.name)}
+                    >
+                      <b>{t.name}</b>
+                      <small>{t.desc}</small>
+                    </button>
+                  ))}
                 </div>
                 <div className="lang">
                   <div>
@@ -268,11 +269,17 @@ export default function PhoneScene() {
             <h3>{s.title}</h3>
             <p>{s.body}</p>
             {s.chips && (
-              <div className="chips">
-                {CHIPS.map((c, i) => (
-                  <span key={c} className={i === 0 ? "chip on" : "chip"}>
-                    {c}
-                  </span>
+              <div className="chips" role="group" aria-label="Choose a template">
+                {TEMPLATES.map((t) => (
+                  <button
+                    key={t.name}
+                    type="button"
+                    className={template === t.name ? "chip on" : "chip"}
+                    aria-pressed={template === t.name}
+                    onClick={() => pickTemplate(t.name)}
+                  >
+                    {t.name}
+                  </button>
                 ))}
               </div>
             )}

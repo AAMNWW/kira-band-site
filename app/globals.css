@@ -174,7 +174,8 @@ p{margin:0}
 .step h3{font-size:clamp(26px,3vw,36px);font-weight:600;letter-spacing:-.025em}
 .step p{color:var(--fg-2);font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--fg-2)}
+.chip{border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;font-size:13px;color:var(--fg-2);transition:background .25s,color .25s,border-color .25s}
+.chip:hover{border-color:var(--fg-2);color:var(--fg)}
 .chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
 .phone{width:min(100%,330px);margin-inline:auto;aspect-ratio:330/672;background:#0a0a0b;border-radius:52px;padding:12px;box-shadow:0 0 0 1px #2a2a2e,0 0 0 3px #0e0e10,0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -40px rgba(60,224,111,.25);position:relative;max-width:100%}
 .phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:999px;background:#000;z-index:3}
@@ -222,10 +223,10 @@ p{margin:0}
 .lang div + div{border-top:1px solid var(--screen-line)}
 .lang b{font-weight:500;color:var(--screen-ink-2)}
 .tpl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tpl div{border:1px solid var(--screen-line);border-radius:10px;padding:9px 10px;font-size:11.5px;line-height:1.3;background:#fff}
-.tpl div b{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
-.tpl div small{color:var(--screen-ink-2)}
-.tpl div.sel{border-color:var(--screen-accent);box-shadow:inset 0 0 0 1px var(--screen-accent)}
+.tpl button{border:1px solid var(--screen-line);border-radius:10px;padding:9px 10px;font-size:11.5px;line-height:1.3;background:#fff;text-align:left;transition:border-color .25s,box-shadow .25s}
+.tpl button b{display:block;font-weight:600;font-size:12.5px;margin-bottom:2px}
+.tpl button small{color:var(--screen-ink-2)}
+.tpl button.sel{border-color:var(--screen-accent);box-shadow:inset 0 0 0 1px var(--screen-accent)}
 .gen{margin-top:auto;background:var(--screen-accent);color:#fff;text-align:center;border-radius:999px;padding:10px;font-weight:600;font-size:12.5px}
 @media (max-width:900px){.scroll-scene{grid-template-columns:1fr}.phone-col{position:static}.steps{padding-block:40px 0;gap:40px}.step{opacity:1}}
 .free{margin-top:clamp(60px,8vw,110px);border-radius:28px;background:linear-gradient(180deg,var(--bg-3),var(--bg-2));border:1px solid var(--line);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
