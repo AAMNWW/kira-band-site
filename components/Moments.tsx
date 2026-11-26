@@ -10,14 +10,16 @@ const Mic = () => (
   </svg>
 );
 
-type Card = { img: string; alt: string; w: number; h: number; title: string; tag: string; detail: string; gfx: React.ReactNode };
+/** `low`: the photo is wide and tightly cropped at the top, so it sits lower in the card with its top edge faded out. */
+type Card = { img: string; alt: string; w: number; h: number; title: string; tag: string; detail: string; gfx: React.ReactNode; low?: boolean };
 
 const CARDS: Card[] = [
   {
     img: "/img/card-coat.webp",
     alt: "A man in a wool coat checks the band on his wrist beside a parked car",
-    w: 590,
+    w: 574,
     h: 293,
+    low: true,
     title: "Capture the idea before it’s gone.",
     tag: "Commute",
     detail: "One press on the side key starts a recording. Your voice note is transcribed and filed by the time you reach the office.",
@@ -193,7 +195,7 @@ export default function Moments() {
       </div>
       <div className="moments rv" id="moments" ref={car}>
         {CARDS.map((c, i) => (
-          <article key={c.tag} className={`mo${open === i ? " open" : ""}`}>
+          <article key={c.tag} className={`mo${c.low ? " mo-low" : ""}${open === i ? " open" : ""}`}>
             <Image src={c.img} alt={c.alt} width={c.w} height={c.h} sizes="(max-width:625px) 80vw, 500px" />
             <h3>{c.title}</h3>
             {c.gfx}
