@@ -35,7 +35,9 @@ export default function Footer() {
         </div>
         <div className="foot-grid">
           <div className="foot-news">
-            <h3>Kira Band is sold on kiraai.ai</h3>
+            <h3>
+              <span>Kira Band is</span> <span>sold on kiraai.ai</span>
+            </h3>
             <p className="foot-lede">Check out with your Kira account and follow your order there.</p>
             <a className="foot-buy" href={KIRA_URL}>
               Buy now
