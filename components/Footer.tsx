@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { KIRA_URL } from "@/lib/site";
 import { FootForm } from "./Forms";
 
 const PAY = [
@@ -81,13 +82,13 @@ export default function Footer() {
               © 2026 Kira ASI Inc. All rights reserved. Kira, Kira ai and Kira Band are trademarks of Kira ASI Inc. and may not be used without permission. Health readings are for wellness reference and are not a medical device.
             </p>
           </div>
-          <button className="lang-btn" type="button">
+          <a className="lang-btn" href={KIRA_URL}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
             </svg>
             English
-          </button>
+          </a>
         </div>
       </div>
     </footer>

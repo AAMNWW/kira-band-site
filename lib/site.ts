@@ -22,3 +22,6 @@ export const COLOR_NAMES: Record<BandColor, string> = {
   moss: "Moss",
   sand: "Sand",
 };
+
+/** Where every call-to-action button outside the navbar sends people. */
+export const KIRA_URL = "https://kiraai.ai";

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { BandColor } from "@/lib/site";
+import { KIRA_URL, type BandColor } from "@/lib/site";
 import { useColor } from "./ColorContext";
 import { SwatchButtons, SwatchName } from "./Swatches";
 
@@ -64,10 +64,10 @@ export default function Hero() {
           A 22-gram band that records any conversation, writes the minutes before you leave the table, and keeps an eye on your body while you work.
         </p>
         <div className="hero-cta rv d4">
-          <a className="btn btn-primary" href="#notify">
+          <a className="btn btn-primary" href={KIRA_URL}>
             Notify me
           </a>
-          <a className="btn btn-ghost" href="#specs">
+          <a className="btn btn-ghost" href={KIRA_URL}>
             Tech specs
           </a>
         </div>

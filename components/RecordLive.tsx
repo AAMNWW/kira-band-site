@@ -27,7 +27,7 @@ export function WaveCanvas() {
     if (!cv) return;
     const ctx = cv.getContext("2d");
     if (!ctx) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* The waveform is the product demo, so it runs even when the OS asks for reduced motion. */
     const root = document.documentElement;
     let waveRGB = "60,224,111";
     const readRGB = () => {
@@ -74,7 +74,7 @@ export function WaveCanvas() {
     }
     function draw() {
       render(0.016);
-      if (visible && !reduce) raf = requestAnimationFrame(draw);
+      if (visible) raf = requestAnimationFrame(draw);
       else raf = null;
     }
 
@@ -91,7 +91,7 @@ export function WaveCanvas() {
     addEventListener("kb-themechange", onTheme);
 
     let io: IntersectionObserver | null = null;
-    if (!reduce) {
+    {
       visible = false;
       io = new IntersectionObserver(
         (es) => {
@@ -138,7 +138,7 @@ export function Transcript() {
   const [lines, setLines] = useState<Line[]>(INITIAL);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* Runs regardless of reduced-motion: the live transcript is the product demo. */
     const timers: ReturnType<typeof setTimeout>[] = [];
     const intervals: ReturnType<typeof setInterval>[] = [];
     let li = 0;

@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { COLORS, COLOR_NAMES } from "@/lib/site";
+import { useState } from "react";
+import { COLORS, COLOR_NAMES, KIRA_URL } from "@/lib/site";
 import { useColor } from "./ColorContext";
 import { SwatchButtons } from "./Swatches";
 
@@ -18,25 +18,10 @@ const MEDIA = [
 export default function BuyCard() {
   const { color } = useColor();
   const [strap, setStrap] = useState<"single" | "extra">("single");
-  const [cartN, setCartN] = useState(0);
-  const [added, setAdded] = useState(false);
-  const [msg, setMsg] = useState("");
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => () => {
-    if (timer.current) clearTimeout(timer.current);
-  }, []);
-
   const total = PRICE + (strap === "extra" ? EXTRA : 0);
 
-  const addToCart = () => {
-    const n = cartN + 1;
-    setCartN(n);
-    setAdded(true);
-    setMsg(`Kira Band · ${COLOR_NAMES[color]} · AED ${total.toLocaleString("en")} · ${n} in cart`);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setAdded(false), 1800);
-  };
+  /* Add to Cart hands off to kiraai.ai */
+  const addToCart = () => window.location.assign(KIRA_URL);
 
   return (
     <div className="buy rv" id="buy" aria-labelledby="buy-h">
@@ -85,12 +70,10 @@ export default function BuyCard() {
         </div>
 
         <div className="buy-cta">
-          <button className={`btn btn-cart${added ? " added" : ""}`} type="button" id="add-cart" onClick={addToCart}>
-            {added ? "Added to cart" : "Add to Cart"}
+          <button className="btn btn-cart" type="button" id="add-cart" onClick={addToCart}>
+            Add to Cart
           </button>
-          <p className="buy-ok" id="buy-ok" aria-live="polite">
-            {msg}
-          </p>
+          <p className="buy-ok" id="buy-ok" aria-live="polite" />
         </div>
         <ul className="buy-trust">
           <li>Free shipping in the UAE</li>
