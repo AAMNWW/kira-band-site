@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { KIRA_URL } from "@/lib/site";
 import NavMenu from "./NavMenu";
 import ThemeToggle from "./ThemeToggle";
 
@@ -30,8 +31,8 @@ export default function Nav() {
         </nav>
         <div className="nav-right">
           <ThemeToggle />
-          <a className="btn btn-primary btn-sm nav-cta" href="#notify">
-            Notify me
+          <a className="btn btn-primary btn-sm nav-cta" href={KIRA_URL}>
+            Buy now
           </a>
           <NavMenu links={LINKS} />
         </div>

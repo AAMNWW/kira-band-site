@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { KIRA_URL } from "@/lib/site";
-import { FootForm } from "./Forms";
 
 const PAY = [
   { src: "/img/pay-amex.png", alt: "American Express", w: 80, h: 79 },
@@ -10,29 +9,15 @@ const PAY = [
   { src: "/img/pay-visa.png", alt: "Visa", w: 112, h: 39 },
 ];
 
-const COLS: { title: string; links: [string, React.ReactNode][] }[] = [
-  { title: "Our Company", links: [["#about", "About Us"], ["#leadership", "Leadership"], ["#newsroom", "Newsroom"], ["#careers", "Careers"]] },
-  { title: "Support", links: [["#health", "Heart Rate Monitoring"], ["#orders", "My Orders"], ["#contact", "Contact"]] },
-  {
-    title: "Partner With Us",
-    links: [
-      ["#organizations", <>For Organizations <span aria-hidden="true">↗</span></>],
-      ["#developers", "Developers"],
-    ],
-  },
-  {
-    title: "Connect",
-    links: [["#facebook", "Facebook"], ["#instagram", "Instagram"], ["#pinterest", "Pinterest"], ["#tiktok", "TikTok"], ["#x", "X"], ["#youtube", "YouTube"]],
-  },
+/* Every footer link goes to kiraai.ai. */
+const COLS: { title: string; links: string[] }[] = [
+  { title: "Our Company", links: ["About Us", "Newsroom", "Blog", "Careers"] },
+  { title: "Support", links: ["Heart Rate Monitoring", "My Orders", "Support Center", "Contact"] },
+  { title: "Partner With Us", links: ["For Organizations"] },
+  { title: "Connect", links: ["Instagram", "TikTok", "X", "YouTube"] },
 ];
 
-const LEGAL: [string, string][] = [
-  ["#terms", "Terms & Conditions"],
-  ["#privacy", "Privacy Policy"],
-  ["#accessibility", "Accessibility"],
-  ["#ip", "IP Notice"],
-  ["#security", "Security Center"],
-];
+const LEGAL = ["Terms of Service", "Privacy Policy", "Consumer Health Privacy", "Security"];
 
 export default function Footer() {
   return (
@@ -50,19 +35,17 @@ export default function Footer() {
         </div>
         <div className="foot-grid">
           <div className="foot-news">
-            <h3>Receive articles, tips, and offers from Kira</h3>
-            <FootForm />
-            <p className="foot-small">
-              We care about protecting your data.
-              <br />
-              Read more in our <a href={KIRA_URL}>Privacy Policy</a>.
-            </p>
+            <h3>Kira Band is sold on kiraai.ai</h3>
+            <p className="foot-lede">Check out with your Kira account and follow your order there.</p>
+            <a className="foot-buy" href={KIRA_URL}>
+              Buy now
+            </a>
           </div>
           {COLS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <h4>{c.title}</h4>
-              {c.links.map(([href, label]) => (
-                <a key={href} href={KIRA_URL}>
+              {c.links.map((label) => (
+                <a key={label} href={KIRA_URL}>
                   {label}
                 </a>
               ))}
@@ -72,8 +55,8 @@ export default function Footer() {
         <div className="foot-bottom">
           <div>
             <nav className="foot-legal" aria-label="Legal">
-              {LEGAL.map(([href, label]) => (
-                <a key={href} href={KIRA_URL}>
+              {LEGAL.map((label) => (
+                <a key={label} href={KIRA_URL}>
                   {label}
                 </a>
               ))}
@@ -82,13 +65,6 @@ export default function Footer() {
               © 2026 Kira ASI Inc. All rights reserved. Kira, Kira ai and Kira Band are trademarks of Kira ASI Inc. and may not be used without permission. Health readings are for wellness reference and are not a medical device.
             </p>
           </div>
-          <a className="lang-btn" href={KIRA_URL}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-            </svg>
-            English
-          </a>
         </div>
       </div>
     </footer>

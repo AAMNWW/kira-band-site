@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { KIRA_URL } from "@/lib/site";
 
 /** Hamburger button + dropdown with the section links. Shown only below 900px (see globals.css). */
 export default function NavMenu({ links }: { links: [string, string][] }) {
@@ -48,8 +49,8 @@ export default function NavMenu({ links }: { links: [string, string][] }) {
             {label}
           </a>
         ))}
-        <a className="btn btn-primary mobile-menu-cta" href="#notify" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
-          Notify me
+        <a className="btn btn-primary mobile-menu-cta" href={KIRA_URL} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
+          Buy now
         </a>
       </nav>
     </div>
