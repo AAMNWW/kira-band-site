@@ -106,6 +106,7 @@ p{margin:0}
 .hero-logo img{height:clamp(30px,4.2vw,48px);width:auto;display:none}
 .hero-logo .logo-l{display:var(--logo-light)}
 .hero-logo .logo-d{display:var(--logo-dark)}
+.hero-logo .logo-b{display:block}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;justify-items:center;text-align:center;position:relative}
 .hero h1{font-size:clamp(56px,11vw,150px);line-height:.92;font-weight:800;letter-spacing:-.05em;background:linear-gradient(180deg,var(--h1-a) 0%,var(--h1-b) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lede{font-size:clamp(20px,2.6vw,30px);color:var(--fg);font-weight:500;letter-spacing:-.02em;max-width:22em}

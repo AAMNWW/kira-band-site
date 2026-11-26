@@ -51,8 +51,7 @@ export default function Hero() {
       <div className="hero-glow" />
       <div className="wrap">
         <div className="hero-logo rv" aria-label="Kira ai">
-          <Image className="logo-l" src="/img/logo-black.png" alt="Kira ai" width={640} height={263} sizes="117px" preload />
-          <Image className="logo-d" src="/img/logo-white.png" alt="" width={640} height={263} sizes="117px" preload />
+          <Image className="logo-b" src="/img/logo-blue.png" alt="Kira ai" width={640} height={263} sizes="117px" preload />
         </div>
         <p className="eyebrow rv">Introducing</p>
         <h1 id="hero-h" className="rv d1">
