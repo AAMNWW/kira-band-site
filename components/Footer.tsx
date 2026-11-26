@@ -55,14 +55,14 @@ export default function Footer() {
             <p className="foot-small">
               We care about protecting your data.
               <br />
-              Read more in our <a href="#privacy">Privacy Policy</a>.
+              Read more in our <a href={KIRA_URL}>Privacy Policy</a>.
             </p>
           </div>
           {COLS.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <h4>{c.title}</h4>
               {c.links.map(([href, label]) => (
-                <a key={href} href={href}>
+                <a key={href} href={KIRA_URL}>
                   {label}
                 </a>
               ))}
@@ -73,7 +73,7 @@ export default function Footer() {
           <div>
             <nav className="foot-legal" aria-label="Legal">
               {LEGAL.map(([href, label]) => (
-                <a key={href} href={href}>
+                <a key={href} href={KIRA_URL}>
                   {label}
                 </a>
               ))}
