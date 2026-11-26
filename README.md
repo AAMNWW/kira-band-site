@@ -19,7 +19,7 @@ npm run build && npm start
 ## What's inside
 
 - **Pixel-perfect port**: `app/globals.css` is the original stylesheet unchanged. Only the font stack now points at self-hosted `next/font` (Onest, Geist Mono), plus a few small additions at the end of the file.
-- **Light / dark mode**: follows the OS setting by default. The toggle in the nav saves the choice to `localStorage`, and an inline boot script applies it before first paint, so the page never flashes the wrong theme.
+- **Light / dark mode**: dark by default for every visitor. The toggle in the nav switches to light and saves the choice to `localStorage`, and an inline boot script applies it before first paint, so the page never flashes the wrong theme.
 - **Responsive**: all of the original breakpoints are kept (1000 / 900 / 860 / 820 / 720 / 640 / 600 / 480 px).
 - **SEO**: Metadata API (title template, description, keywords, canonical, Open Graph, Twitter card, robots), a generated OG image and favicon, `sitemap.xml`, `robots.txt`, a web manifest, and JSON-LD (Organization, WebSite, Product with offer).
 - **Performance**: `next/image` (AVIF/WebP, responsive `srcset`, lazy loading with the hero preloaded), self-hosted fonts, and a fully static prerendered page. The hero reveal runs as a CSS animation, so the LCP image doesn't wait for hydration.

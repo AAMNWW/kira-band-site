@@ -73,13 +73,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-  ],
+  themeColor: "#000000",
+  colorScheme: "dark light",
 };
 
-/* Runs before first paint: applies the saved theme (no flash) and flags that JS is available
+/* Dark mode is the default for everyone. Runs before first paint: applies a saved light choice (no flash) and flags that JS is available
    so the scroll-reveal styles can take effect. The page is complete at rest without JS. */
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('kb-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();`;
 

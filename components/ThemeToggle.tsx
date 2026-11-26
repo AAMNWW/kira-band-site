@@ -5,9 +5,8 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 function effectiveTheme(): Theme {
-  const set = document.documentElement.getAttribute("data-theme");
-  if (set === "light" || set === "dark") return set;
-  return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  /* Dark is the default; light only when the visitor has chosen it. */
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
 }
 
 export default function ThemeToggle() {
@@ -15,10 +14,6 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     setTheme(effectiveTheme());
-    const mq = matchMedia("(prefers-color-scheme: light)");
-    const onChange = () => setTheme(effectiveTheme());
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const toggle = () => {

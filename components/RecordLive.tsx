@@ -87,10 +87,8 @@ export function WaveCanvas() {
       readRGB();
       if (!raf) render(0);
     };
-    const mq = matchMedia("(prefers-color-scheme: light)");
     addEventListener("resize", size, { passive: true });
     addEventListener("kb-themechange", onTheme);
-    mq.addEventListener("change", onTheme);
 
     let io: IntersectionObserver | null = null;
     if (!reduce) {
@@ -111,7 +109,6 @@ export function WaveCanvas() {
     return () => {
       removeEventListener("resize", size);
       removeEventListener("kb-themechange", onTheme);
-      mq.removeEventListener("change", onTheme);
       io?.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
