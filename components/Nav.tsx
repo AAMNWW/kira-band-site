@@ -16,8 +16,8 @@ export default function Nav() {
     <header className="nav">
       <div className="wrap">
         <a className="brand" href="#top" aria-label="Kira ai — Kira Band home">
-          <Image className="logo-l" src="/img/logo-blue.png" alt="Kira ai" width={640} height={263} sizes="49px" />
-          <Image className="logo-d" src="/img/logo-white.png" alt="Kira ai" width={640} height={263} sizes="49px" />
+          <Image className="logo-l" src="/img/logo-blue.png" alt="Kira ai" width={640} height={263} sizes="58px" />
+          <Image className="logo-d" src="/img/logo-white.png" alt="Kira ai" width={640} height={263} sizes="58px" />
           <span className="sep" aria-hidden="true" />
           <span>Band</span>
         </a>

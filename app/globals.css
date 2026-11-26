@@ -78,13 +78,13 @@ p{margin:0}
 
 /* ---------- nav ---------- */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:var(--nav);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:500;font-size:15px;letter-spacing:-.01em;color:var(--fg-2)}
-.brand img{height:20px;width:auto;display:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:500;font-size:16px;letter-spacing:-.01em;color:var(--fg-2)}
+.brand img{height:24px;width:auto;display:none}
 .brand .logo-l{display:var(--logo-light)}
 .brand .logo-d{display:var(--logo-dark)}
 .brand .sep{width:1px;height:18px;background:var(--line-2)}
-.nav-links{display:flex;gap:28px;font-size:13px;color:var(--fg-2)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-2)}
 .nav-links a:hover{color:var(--fg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;transition:transform .25s var(--ease),background .25s,color .25s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
@@ -92,12 +92,12 @@ p{margin:0}
 .btn-primary:hover{opacity:.9}
 .btn-ghost{color:var(--fg);border:1px solid var(--line-2)}
 .btn-ghost:hover{border-color:var(--fg-2)}
-.btn-sm{padding:7px 14px;font-size:13px}
+.btn-sm{padding:10px 18px;font-size:14px}
 .nav-right{display:flex;align-items:center;gap:10px}
-.theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--fg-2);transition:color .25s,border-color .25s,transform .4s var(--ease)}
+.theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--fg-2);transition:color .25s,border-color .25s,transform .4s var(--ease)}
 .theme:hover{color:var(--fg);border-color:var(--fg-2);transform:rotate(20deg)}
-.theme svg{width:16px;height:16px}
-@media (max-width:820px){.nav-links{display:none}}
+.theme svg{width:17px;height:17px}
+@media (max-width:900px){.nav-links{display:none}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding-block:clamp(56px,8vw,96px) 0;overflow:hidden}
@@ -167,7 +167,7 @@ p{margin:0}
 
 /* ---------- intelligence chapter ---------- */
 .scroll-scene{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
-.phone-col{position:sticky;top:calc(52px + env(safe-area-inset-top,0px) + 48px)}
+.phone-col{position:sticky;top:calc(64px + env(safe-area-inset-top,0px) + 48px)}
 .steps{display:grid;gap:clamp(56px,12vh,140px);padding-block:10vh 2vh}
 .step{display:grid;gap:14px;opacity:.38;transition:opacity .5s var(--ease);max-width:30em}
 .step.active{opacity:1}
@@ -494,7 +494,7 @@ p{margin:0}
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* ---------- mobile menu ---------- */
-.menu-btn{display:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);place-items:center;color:var(--fg);transition:border-color .25s,background .25s}
+.menu-btn{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);place-items:center;color:var(--fg);transition:border-color .25s,background .25s}
 .menu-btn:hover{border-color:var(--fg-2)}
 .menu-btn svg{width:18px;height:18px;overflow:visible}
 .menu-btn path{transition:transform .35s var(--ease);transform-origin:12px 12px}
@@ -503,7 +503,7 @@ p{margin:0}
 .menu-btn.open .l2{transform:translateY(-2.5px) rotate(-45deg)}
 .mobile-menu{display:none}
 .mobile-menu-cta{display:none}
-@media (max-width:820px){
+@media (max-width:900px){
   .menu-btn{display:grid}
   .mobile-menu{display:grid;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);padding:6px var(--gutter) 22px;box-shadow:0 30px 60px -30px var(--shadow);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s linear .35s}
   .mobile-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .35s var(--ease),visibility 0s}
@@ -521,3 +521,10 @@ p{margin:0}
    fade its top edge into the card so the subject isn't sliced by the card's top edge. */
 .mo.mo-low{background:#0c0c0e}
 .mo.mo-low img{top:14%;height:86%;object-position:46% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%);mask-image:linear-gradient(180deg,transparent 0,#000 24%)}
+
+/* Hero stage: bands, then the REC timer, then the colour picker, stacked with even spacing.
+   The parallax moves this whole group, so the timer can never drift onto the swatches. */
+.hero{padding-bottom:clamp(28px,4vw,48px)}
+.hero-stage{width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:14px;will-change:transform}
+.hero-stage .rec{position:relative;left:auto;bottom:auto;transform:none;margin-top:clamp(2px,1vw,10px)}
+.hero-stage .hero-swatches{margin-top:0}

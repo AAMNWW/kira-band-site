@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Hamburger button + dropdown with the section links. Shown only below 820px (see globals.css). */
+/** Hamburger button + dropdown with the section links. Shown only below 900px (see globals.css). */
 export default function NavMenu({ links }: { links: [string, string][] }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -14,7 +14,7 @@ export default function NavMenu({ links }: { links: [string, string][] }) {
     const onDown = (e: PointerEvent) => {
       if (wrapRef.current && !wrapRef.current.closest("header")?.contains(e.target as Node)) close();
     };
-    const mq = matchMedia("(min-width: 821px)");
+    const mq = matchMedia("(min-width: 901px)");
     addEventListener("keydown", onKey);
     addEventListener("pointerdown", onDown);
     addEventListener("scroll", close, { passive: true });

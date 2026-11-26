@@ -37,7 +37,7 @@ export default function Hero() {
       tk = true;
       requestAnimationFrame(() => {
         const y = window.scrollY;
-        hv.style.transform = `translateY(${Math.min(y * 0.12, 120)}px)`;
+        hv.style.transform = `translateY(${Math.min(y * 0.08, 40)}px)`;
         hv.style.opacity = String(Math.max(0, 1 - y / 900));
         tk = false;
       });
@@ -70,7 +70,9 @@ export default function Hero() {
             Tech specs
           </a>
         </div>
-        <div className="lineup rv d3" id="lineup" ref={lineupRef} role="group" aria-label="Kira Band colours">
+        {/* Bands, REC timer and colour picker move together on scroll so they never overlap. */}
+        <div className="hero-stage" ref={lineupRef}>
+        <div className="lineup rv d3" id="lineup" role="group" aria-label="Kira Band colours">
           {LINEUP.map((b) => (
             <figure
               key={b.id}
@@ -92,15 +94,16 @@ export default function Hero() {
               />
             </figure>
           ))}
-          <div className="rec" aria-live="off">
-            <i />
-            <span id="rec-time">{pad(rec)}</span>
-            <span style={{ color: "var(--fg-3)" }}>REC</span>
-          </div>
+        </div>
+        <div className="rec rv d4" aria-live="off">
+          <i />
+          <span id="rec-time">{pad(rec)}</span>
+          <span style={{ color: "var(--fg-3)" }}>REC</span>
         </div>
         <div className="hero-swatches rv d4" role="group" aria-label="Choose a colour">
           <SwatchButtons />
           <SwatchName className="sw-name" />
+        </div>
         </div>
       </div>
     </section>
